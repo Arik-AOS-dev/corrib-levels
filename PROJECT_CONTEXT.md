@@ -1,7 +1,7 @@
-# Project Context & Handoff: River Corrib Level & Flow Monitor (`Corrib-levels`)
+# Project Context & Handoff: River Corrib Level & Flow Monitor (`corrib-levels`)
 
 * **Created:** December 12, 2026
-* **Last Updated:** December 16, 2026
+* **Last Updated:** December 20, 2026
 * **Location / Domain:** Galway, Ireland — River Corrib rowing safety & conditions dashboard for outings between **Tribesmen Rowing Club** (below the Galway Barrage / Salmon Weir), **Dangan**, and **Lough Corrib**.
 * **Stack:** Python 3.11 (`monitor.py`), static HTML5/Canvas + vanilla JS (`index.html`), JSON state store (`data.json`), GitHub Actions (`.github/workflows/check.yml`), GitHub Pages hosting, and **ntfy.sh** push notifications.
 
@@ -60,7 +60,7 @@ Polled from OPW 24-hour CSV endpoints (`https://waterlevel.ie<STATION_ID>_<SENSO
 2. **Missed 07:00 Morning Notifications:** Narrow `minute < 15` check failed when GitHub Actions delayed runs. Resolved by tracking `last_morning_report_date` inside `data.json`.
 3. **GitHub Actions Free-Tier Cron Stalling (ACTIVE / IN PROGRESS):**
    * GitHub's `schedule:` cron (`*/15`, `*/30`, and `7,37 * * * *`) repeatedly stalled for hours without firing on this repo.
-   * **Planned Fix (Next Step):** Trigger `.github/workflows/check.yml` externally every 30 minutes via **cron-job.org** hitting the GitHub REST API (`POST https://github.com<USER>/Corrib-levels/actions/workflows/check.yml/dispatches` with a fine-grained PAT having `Actions: Read and write`), and set `is_manual_test = False` in `monitor.py` so `workflow_dispatch` runs update `data.json` silently without sending notifications every 30 minutes.
+   * **Planned Fix (Next Step):** Trigger `.github/workflows/check.yml` externally every 30 minutes via **cron-job.org** hitting the GitHub REST API (`POST https://github.com<USER>/corrib-levels/actions/workflows/check.yml/dispatches` with a fine-grained PAT having `Actions: Read and write`), and set `is_manual_test = False` in `monitor.py` so `workflow_dispatch` runs update `data.json` silently without sending notifications every 30 minutes.
 
 ---
 
